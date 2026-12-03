@@ -47,7 +47,7 @@ int main(int argc, char *argv[]) {
 
     //
     if (argc > 2) {
-        fputs("Параменты не нужны\n", stderr);
+        fputs("Параметры не нужны\n", stderr);
         printUsage();
         return 2;
     }

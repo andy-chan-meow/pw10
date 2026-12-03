@@ -17,14 +17,21 @@ static int isDigit(unsigned char c) {
 }
 
 //проверка символа на то что буква или цифра, чтобы не писать isLetter || isDigit в цсловиях 
-static int isalnum(unsigned char c) {
+static int isDigLet(unsigned char c) {
     return isLetter(c) || isDigit(c);
+}
+
+//выводим слова
+static void putBytes(const char *p, int n) {
+    for (int i = 0; i < n; i++) {
+        putchar(p[i]);
+    }
 }
 
 //находим длину слова
 static int wordLen(const char *p) {
     int i = 0;
-    while (p[i] != '\0' && isalnum((unsigned char)p[i])) {
+    while (p[i] != '\0' && isDigLet((unsigned char)p[i])) {
         i++;
     }
     return i;
@@ -35,7 +42,7 @@ static int split(const char *text, const char *words[]) {
     int cnt = 0; //количество слов
     int i = 0;
     while (text[i] != '\0' && cnt < MAX_WORDS) {
-        if (!isalnum((unsigned char)text[i])) {   //если в строке символ разделения то пропускаем 
+        if (!isDigLet((unsigned char)text[i])) {   //если в строке символ разделения то пропускаем 
             i++;
             continue;
         }
@@ -48,7 +55,7 @@ static int split(const char *text, const char *words[]) {
 //подсчет букв
 static int countLetters(const char *p) {
     int i = 0, letters = 0;
-    while (p[i] != '\0' && isalnum((unsigned char)p[i])) {
+    while (p[i] != '\0' && isDigLet((unsigned char)p[i])) {
         if (isLetter((unsigned char)p[i])) letters++;
         i++;
     }
@@ -115,9 +122,7 @@ void textSort(char *text) {
     }
 
     for (int i = 0; i < cnt; i++) {
-        for (int j = 0; j < wordLen(words[i]); i++) {
-        putchar(words[i][j]);
-    }
+        putBytes(words[i], wordLen(words[i]));
         putchar('\n');
     }
 }
@@ -127,17 +132,14 @@ void cutAllWords(char *text) {
     if (text == NULL) return;
     int i = 0;
     while (text[i] != '\0') {
-        if (!isalnum((unsigned char)text[i])) {   //пропускаем не буквы и числа
+        if (!isDigLet((unsigned char)text[i])) {   //пропускаем не буквы и числа
             putchar(text[i]);
             i++;
             continue;
         }
         int n = wordLen(text + i);
-        //выводим первую половину слова
-        for (int i = 0; i < (n + 1) / 2; i++) {
-        putchar(text[i]);
-    }
-           
+        
+        putBytes(text + i, (n + 1) / 2);   //выводим первую половину слова
         i += n;
     }
 }
